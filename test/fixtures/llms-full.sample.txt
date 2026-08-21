@@ -1,0 +1,33 @@
+# FrontDesko — full page content for AI agents
+> FrontDesko is free hotel management software. The PMS, direct booking engine, guest app and POS are free forever with unlimited rooms; the channel manager and Ask FrontDesko AI assistant are on paid plans from $42/month.
+
+---
+
+# Hotel PMS Pricing | Frontdesko | Free Plan &amp; Tiered Plans
+URL: https://frontdesko.app/pricing
+
+## Pricing that starts at zero
+
+The free plan includes the property management system, direct booking engine, guest app and POS with unlimited rooms, free forever. Growth is $42 per month for 10-30 rooms and adds the channel manager and AI assistant. Professional is $54 per month for 30-50 rooms.
+
+### Frequently asked questions
+
+Is the free plan really free? Yes — no card, no room limit, no expiry.
+
+---
+
+# Hotel Data Security &amp;amp; Compliance | SOC 2, GDPR | Frontdesko
+URL: https://frontdesko.app/security
+
+## Security posture
+
+Data is encrypted in transit and at rest. Backups run continuously.
+
+---
+
+# Channel Manager for Independent Hotels | Frontdesko
+URL: https://frontdesko.app/channel-manager
+
+## Sync rates and availability
+
+The channel manager keeps rates and availability in sync across Booking.com, Expedia and other OTAs. It is part of the Growth plan.

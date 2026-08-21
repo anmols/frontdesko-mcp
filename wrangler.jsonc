@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frontdesko-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    {
+      "pattern": "mcp.frontdesko.app",
+      "custom_domain": true
+    }
+  ],
+  // Per-IP limiter for the one tool that calls the live product backend.
+  // Content tools are uncapped; the free plan's daily request cap is the backstop.
+  "unsafe": {
+    "bindings": [
+      {
+        "name": "DEMO_RATE_LIMITER",
+        "type": "ratelimit",
+        "namespace_id": "1001",
+        "simple": { "limit": 10, "period": 60 }
+      }
+    ]
+  }
+}

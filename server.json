@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.anmols/frontdesko-mcp",
+  "title": "FrontDesko",
+  "description": "Hotel PMS pricing, comparisons, OTA-commission savings math, docs search, and live demo availability from FrontDesko (frontdesko.app).",
+  "version": "1.0.0",
+  "websiteUrl": "https://frontdesko.app",
+  "repository": {
+    "url": "https://github.com/anmols/frontdesko-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.frontdesko.app/mcp"
+    }
+  ]
+}

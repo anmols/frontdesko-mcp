@@ -1,0 +1,3 @@
+# Copy to .dev.vars (gitignored) for local development.
+# Booking-engine API key of the dedicated DEMO property only — never a real hotel's key.
+DEMO_API_KEY=
