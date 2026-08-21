@@ -30,6 +30,26 @@ describe("mapRooms", () => {
     expect(rooms[1].available).toBe(false);
     expect(JSON.stringify(rooms)).not.toContain("LEAK");
   });
+
+  it("handles the live API's nested room_type shape", () => {
+    // Mirrors api.staydesko.com/api/booking-engine/availability/ responses.
+    const rooms = mapRooms({
+      available_rooms: [
+        {
+          room_type: { id: 1, name: "Deluxe King", max_occupancy: 3, description: "x" },
+          available: true,
+          available_rooms: 5,
+          price_per_night: 129.0,
+          total_price: 258.0,
+          currency: "USD",
+          rate_plan: { id: 9, name: "Flexible" },
+        },
+      ],
+    });
+    expect(rooms).toEqual([
+      { room_type: "Deluxe King", max_occupancy: 3, nightly_rate: 129, currency: "USD", available: true },
+    ]);
+  });
 });
 
 describe("checkDemoAvailability without a configured secret", () => {

@@ -24,7 +24,8 @@ await call("compare_pms", { competitor: "cloudbeds" });
 await call("calculate_ota_commission_savings", { rooms: 20, adr: 100, occupancy_pct: 70, ota_share_pct: 60, commission_pct: 18 });
 await call("recommend_software", { property_type: "guest house", rooms: 12, country: "kenya" });
 await call("search_frontdesko_docs", { query: "is the free plan really free" });
-await call("check_demo_availability", { checkin_date: "2199-01-10", checkout_date: "2199-01-12", adults: 2 });
+const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+await call("check_demo_availability", { checkin_date: day(30), checkout_date: day(32), adults: 2 });
 
 console.log("\nsmoke: all 6 tools OK");
 await client.close();

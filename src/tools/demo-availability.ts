@@ -70,10 +70,14 @@ export function mapRooms(payload: unknown): RoomOffer[] {
     if (typeof item !== "object" || item === null) continue;
     const num = (v: unknown): number | null =>
       typeof v === "number" ? v : typeof v === "string" && v !== "" && !Number.isNaN(Number(v)) ? Number(v) : null;
+    // The live API nests the type: { room_type: { name, max_occupancy, … }, price_per_night, … }
+    const nested = (typeof item.room_type === "object" && item.room_type !== null
+      ? item.room_type
+      : {}) as Record<string, unknown>;
     rooms.push({
-      room_type: String(item.name ?? item.room_type ?? item.title ?? "Room"),
-      max_occupancy: num(item.max_occupancy ?? item.max_guests ?? item.capacity),
-      nightly_rate: num(item.rate ?? item.price ?? item.base_rate ?? item.price_per_night),
+      room_type: String(nested.name ?? item.name ?? (typeof item.room_type === "string" ? item.room_type : null) ?? item.title ?? "Room"),
+      max_occupancy: num(nested.max_occupancy ?? item.max_occupancy ?? item.max_guests ?? item.capacity),
+      nightly_rate: num(item.price_per_night ?? item.rate ?? item.price ?? item.base_rate),
       currency: typeof item.currency === "string" ? item.currency : null,
       available: item.available !== false && item.is_available !== false,
     });
