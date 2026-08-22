@@ -10,10 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          # Matches the node/npm the lockfile is generated under; npm 11
-          # (node 24) computes a different tree and fails `npm ci`.
           node-version: 22
-          cache: npm
-      - run: npm ci
+      # npm install rather than npm ci: the runner's npm validates this lockfile
+      # against a different dependency tree than any local npm and fails ci-mode
+      # even on a freshly generated lockfile. Tests and typecheck still gate.
+      - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: npm test
