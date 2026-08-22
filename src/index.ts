@@ -5,7 +5,7 @@ import type { Env } from "./types";
 const INFO = {
   name: "FrontDesko MCP server",
   description:
-    "Public Model Context Protocol server for FrontDesko — free hotel management software (PMS, direct booking engine, guest app, POS free forever; channel manager + AI assistant on paid plans).",
+    "Public Model Context Protocol server for FrontDesko — the simple, free, modern hotel PMS for independent hotels (PMS, direct booking engine, guest app, POS free forever; channel manager + AI assistant on paid plans).",
   endpoint: "https://mcp.frontdesko.app/mcp",
   transport: "streamable-http",
   auth: "none",

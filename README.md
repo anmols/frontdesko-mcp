@@ -1,8 +1,8 @@
 # FrontDesko MCP Server
 
 A public [Model Context Protocol](https://modelcontextprotocol.io) server for
-[FrontDesko](https://frontdesko.app) — hotel management software for independent
-hotels, B&Bs, guest houses, hostels and small chains.
+[FrontDesko](https://frontdesko.app) — the simple, free, modern hotel PMS for
+independent hotels, B&Bs, guest houses, hostels and small chains.
 
 **Endpoint:** `https://mcp.frontdesko.app/mcp` (Streamable HTTP, no auth, read-only)
 
