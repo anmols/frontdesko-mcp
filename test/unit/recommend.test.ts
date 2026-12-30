@@ -1,21 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { COMPETITORS } from "../../src/data/competitors";
+import { PRICING } from "../../src/data/pricing";
 import { COUNTRIES, PROPERTY_TYPES } from "../../src/data/catalog";
 import { recommendSoftware } from "../../src/tools/recommend";
 
 describe("recommendSoftware", () => {
-  it("picks Free under 10 rooms with the channel-manager caveat", () => {
+  it("always offers the free plan and prices OTA sync by room band", () => {
+    const price = (rooms: number) => recommendSoftware({ property_type: "hotel", rooms }).monthly_price_usd;
+    for (const [rooms, usd] of [[1, 35], [10, 35], [11, 42], [30, 42], [31, 54], [50, 54], [51, 65], [80, 65]]) {
+      expect(price(rooms)).toEqual({ without_ota_sync: 0, with_ota_sync: usd });
+    }
+  });
+
+  it("names the plan and the channel manager", () => {
     const r = recommendSoftware({ property_type: "B&B", rooms: 6 });
-    expect(r.plan).toBe("Free");
-    expect(r.monthly_price_usd).toBe(0);
+    expect(r.plan).toContain("Mint");
     expect(r.plan_reason).toContain("channel manager");
     expect(r.guides[0].url).toContain("bed-and-breakfast");
   });
 
-  it("picks Growth for 10-30 rooms and Professional for 30-50", () => {
-    expect(recommendSoftware({ property_type: "hotel", rooms: 20 }).plan).toBe("Growth");
-    expect(recommendSoftware({ property_type: "hotel", rooms: 40 }).plan).toBe("Professional");
-    expect(recommendSoftware({ property_type: "hotel", rooms: 80 }).plan).toContain("Professional");
+  it("gives no made-up price above 80 rooms", () => {
+    const r = recommendSoftware({ property_type: "hotel", rooms: 81 });
+    expect(r.monthly_price_usd.with_ota_sync).toBeNull();
+    expect(r.plan_reason).toContain("contact FrontDesko");
   });
 
   it("adds a country guide when the country is covered", () => {
@@ -47,6 +54,16 @@ describe("data sanity", () => {
     expect(COUNTRIES).toHaveLength(24);
     for (const e of [...PROPERTY_TYPES, ...COUNTRIES]) {
       expect(e.url).toMatch(/^https:\/\/frontdesko\.app\//);
+    }
+  });
+
+  it("never repeats claims the site has retired", () => {
+    const ours = JSON.stringify([
+      PRICING,
+      Object.values(COMPETITORS).map((c) => c.rows.map((r) => r.frontdesko)),
+    ]);
+    for (const claim of ["Growth", "Professional", "30 days", "CFDI", "M-Pesa", "Pix", "Business API", "40+", "~40 (", "Not offered natively"]) {
+      expect(ours).not.toContain(claim);
     }
   });
 });

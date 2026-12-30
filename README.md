@@ -38,7 +38,7 @@ claude mcp add --transport http frontdesko https://mcp.frontdesko.app/mcp
 
 | Tool | What it does |
 |---|---|
-| `get_pricing_and_packaging` | FrontDesko's plans: PMS, direct booking engine, guest app and POS free forever (unlimited rooms); channel manager + Ask FrontDesko AI assistant on Growth ($42/mo, 10–30 rooms) and Professional ($54/mo, 30–50 rooms) |
+| `get_pricing_and_packaging` | FrontDesko's plans: PMS, direct booking engine, guest app and POS free forever (unlimited rooms); channel manager + Ask FrontDesko AI assistant from $35/mo by room count (Mint 0–10, Basil 11–30, Saffron 31–50, Cardamom 51–80 rooms) |
 | `compare_pms` | Feature-by-feature comparison vs Cloudbeds, eZee Absolute, Hotelogix, Little Hotelier, or Mews — from FrontDesko's published comparison pages |
 | `calculate_ota_commission_savings` | What a hotel pays OTAs per year, and what shifting 30% of bookings to commission-free direct bookings recovers — same formula as [the site calculator](https://frontdesko.app/ota-commission-calculator) |
 | `recommend_software` | Plan + guide recommendations by property type (16 types), room count, and country (24 country guides) |

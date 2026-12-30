@@ -10,7 +10,8 @@ export interface RecommendInput {
 export interface Recommendation {
   plan: string;
   plan_reason: string;
-  monthly_price_usd: number | null;
+  /** Price without and with the channel manager; null means no published price at this size. */
+  monthly_price_usd: { without_ota_sync: number; with_ota_sync: number | null };
   guides: { label: string; url: string }[];
   sources: string[];
 }
@@ -28,26 +29,13 @@ function match(input: string, entries: CatalogEntry[]): CatalogEntry | undefined
 }
 
 export function recommendSoftware(i: RecommendInput): Recommendation {
-  let plan: string;
-  let reason: string;
-  let price: number | null;
-  if (i.rooms > 50) {
-    plan = "Professional (talk to us)";
-    reason = "Above 50 rooms — Professional covers it, but contact FrontDesko for a fit check at this size.";
-    price = 54;
-  } else if (i.rooms > 30) {
-    plan = "Professional";
-    reason = "30–50 rooms: Professional adds advanced analytics, multi-property support and API access on top of the channel manager + AI assistant.";
-    price = 54;
-  } else if (i.rooms >= 10) {
-    plan = "Growth";
-    reason = "10–30 rooms: Growth adds the channel manager (OTA sync) and the Ask FrontDesko AI assistant to everything in Free.";
-    price = 42;
-  } else {
-    plan = "Free";
-    reason = "Under 10 rooms: the free plan (PMS, direct booking engine, guest app, POS — unlimited rooms, free forever) is usually enough. Add Growth only when OTA volume justifies a channel manager.";
-    price = 0;
-  }
+  const band = PRICING.plans.find(
+    (p) => p.id !== "free" && p.maxRooms !== null && i.rooms >= p.minRooms && i.rooms <= p.maxRooms
+  );
+  const plan = band ? `Free, or ${band.name} with OTA sync` : "Free, or ask for a quote with OTA sync";
+  const reason = band
+    ? `The PMS, direct booking engine, guest app and POS are free at any size. If you sell on OTAs (Booking.com, Airbnb, Expedia…), ${band.name} adds the channel manager and the AI assistant for ${band.rooms} at $${band.priceUsdMonthly} a month.`
+    : "The PMS, direct booking engine, guest app and POS are free at any size. Paid prices for the channel manager are published up to 80 rooms, so contact FrontDesko for a price at this size.";
 
   const guides: { label: string; url: string }[] = [];
   const type = match(i.property_type, PROPERTY_TYPES);
@@ -63,7 +51,7 @@ export function recommendSoftware(i: RecommendInput): Recommendation {
   return {
     plan,
     plan_reason: reason,
-    monthly_price_usd: price,
+    monthly_price_usd: { without_ota_sync: 0, with_ota_sync: band?.priceUsdMonthly ?? null },
     guides,
     sources: [...PRICING.sources],
   };
