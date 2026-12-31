@@ -1,5 +1,7 @@
 # FrontDesko MCP Server
 
+[![Independently scored on M8ven](https://m8ven.ai/badge/mcp/anmols-frontdesko-mcp-b8w1aj?v=304b2e4c8a153b2bd0da1005d88f9e02&variant=verified)](https://m8ven.ai/mcp/anmols-frontdesko-mcp-b8w1aj?s=readme)
+
 A public [Model Context Protocol](https://modelcontextprotocol.io) server for
 [FrontDesko](https://frontdesko.app) — the simple, free, modern hotel PMS for
 independent hotels, B&Bs, guest houses, hostels and small chains.
