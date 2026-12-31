@@ -45,6 +45,14 @@ describe("MCP endpoint", () => {
     expect((info.tools as string[]).length).toBe(6);
   });
 
+  it("answers 404 on unknown paths, so nothing looks like a sign-in system", async () => {
+    for (const path of ["/.well-known/oauth-protected-resource", "/.well-known/oauth-authorization-server", "/nope"]) {
+      const resp = await SELF.fetch(`http://localhost${path}`);
+      await resp.text();
+      expect(resp.status, path).toBe(404);
+    }
+  });
+
   it("initializes and lists exactly 6 tools", async () => {
     const sid = await initSession();
     const { payload } = await rpc("tools/list", {}, sid);

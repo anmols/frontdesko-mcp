@@ -30,8 +30,16 @@ export default {
       // and in production Cloudflare routes only mcp.frontdesko.app here.
       const handler = createMcpHandler(() => createServer(env, clientIp), {
         route: "/mcp",
+        // Public, read-only, no sign-in or cookies: any web app may call it.
+        // Without this, agents >= 0.39 refuses browser callers such as claude.ai.
+        allowedOriginHostnames: "*",
       });
       return handler(request, env, ctx);
+    }
+    // Anything else is 404. Answering 200 on /.well-known/oauth-* made
+    // directory checkers report that this open server needs a sign-in.
+    if (url.pathname !== "/") {
+      return Response.json({ error: "Not found", endpoint: INFO.endpoint }, { status: 404 });
     }
     return Response.json(INFO, {
       headers: { "Cache-Control": "public, max-age=3600" },

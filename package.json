@@ -2,7 +2,7 @@
   "name": "frontdesko-mcp",
   "version": "1.0.0",
   "private": true,
-  "description": "Public MCP server for FrontDesko \u2014 hotel PMS pricing, comparisons, OTA-commission math, docs search, and live demo availability.",
+  "description": "Public MCP server for FrontDesko — hotel PMS pricing, comparisons, OTA-commission math, docs search, and live demo availability.",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
@@ -13,9 +13,9 @@
     "check-urls": "tsx scripts/check-urls.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "2.0.0",
-    "agents": "0.21.0",
-    "zod": "^4.0.0"
+    "@modelcontextprotocol/server": "2.6.0",
+    "agents": "0.39.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.9.4",
