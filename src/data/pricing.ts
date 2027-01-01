@@ -5,7 +5,6 @@ const PAID_INCLUDES = [
   "Everything in Free",
   "Channel manager: two-way sync of rates, availability and bookings with 75+ OTAs, including Booking.com, Expedia, Agoda, Airbnb and MakeMyTrip",
   "Ask FrontDesko AI assistant",
-  "Priority support",
 ];
 
 export const PRICING = {
@@ -63,8 +62,8 @@ export const PRICING = {
       priceUsdMonthly: 54,
       priceInrMonthly: 4500,
       rooms: "31-50 rooms",
-      positioning: "Adds advanced analytics",
-      includes: [...PAID_INCLUDES, "Advanced analytics"],
+      positioning: "Free plan plus OTA distribution and the AI assistant",
+      includes: PAID_INCLUDES,
       notIncluded: [],
     },
     {
@@ -75,8 +74,8 @@ export const PRICING = {
       priceUsdMonthly: 65,
       priceInrMonthly: 5400,
       rooms: "51-80 rooms",
-      positioning: "Adds advanced analytics",
-      includes: [...PAID_INCLUDES, "Advanced analytics"],
+      positioning: "Free plan plus OTA distribution and the AI assistant",
+      includes: PAID_INCLUDES,
       notIncluded: [],
     },
   ],
