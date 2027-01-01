@@ -116,7 +116,7 @@ export const COMPETITORS: Record<CompetitorId, CompetitorComparison> = {
       { feature: "Booking engine bundled", frontdesko: "Yes (free plan)", competitor: "Included in Mews Pro; not stated for Core" },
       { feature: "Third-party marketplace", frontdesko: "No marketplace; built-in booking site, payment gateway and door lock connections", competitor: "1,000+ apps in Marketplace" },
       { feature: "Payment gateways", frontdesko: "Stripe, Razorpay (UPI), Xendit, Midtrans, PayMongo, Yigim (your own account)", competitor: "Mews Payments (Stripe-backed)" },
-      { feature: "Multi-property / chain", frontdesko: "Yes (up to ~20)", competitor: "Mews Chain (unlimited)" },
+      { feature: "Multi-property / chain", frontdesko: "One sign-in for several properties, each run separately; no group dashboard or combined report", competitor: "Mews Chain (unlimited)" },
       { feature: "Setup fee", frontdesko: "$0", competitor: "Not stated on its pricing page" },
       { feature: "Free trial", frontdesko: "No trial: the PMS is free forever", competitor: "Not mentioned on its pricing page" },
       { feature: "WhatsApp guest messaging", frontdesko: "WhatsApp contact link in the guest app (no automated WhatsApp yet)", competitor: "Via Marketplace integration" },
