@@ -20,7 +20,12 @@ export function createServer(env: Env, clientIp: string): McpServer {
   const server = new McpServer({
     name: "frontdesko",
     title: "FrontDesko",
-    version: "1.0.0",
+    version: "1.0.1",
+    websiteUrl: "https://frontdesko.app",
+    icons: [
+      { src: "https://frontdesko.app/apple-touch-icon.png", mimeType: "image/png", sizes: ["180x180"] },
+      { src: "https://frontdesko.app/favicon.svg", mimeType: "image/svg+xml", sizes: ["any"] },
+    ],
   });
 
   server.registerTool(
@@ -42,7 +47,9 @@ export function createServer(env: Env, clientIp: string): McpServer {
       description:
         "Call this when someone weighs FrontDesko against Cloudbeds, eZee Absolute, Hotelogix, Little Hotelier, or Mews. Returns the published feature-by-feature table and the full comparison URL.",
       inputSchema: z.object({
-        competitor: z.enum(["cloudbeds", "ezee", "hotelogix", "little-hotelier", "mews"]),
+        competitor: z
+          .enum(["cloudbeds", "ezee", "hotelogix", "little-hotelier", "mews"])
+          .describe("The hotel system to compare FrontDesko with"),
       }),
       annotations: READ_ONLY,
     },
@@ -85,8 +92,8 @@ export function createServer(env: Env, clientIp: string): McpServer {
         "Call this to recommend the right FrontDesko plan and the most relevant guides for a property. Accepts free-text property type (hotel, B&B, hostel, villa…) and optionally a country.",
       inputSchema: z.object({
         property_type: z.string().min(2).describe("e.g. small hotel, B&B, hostel, villa, resort"),
-        rooms: z.number().min(1).max(1000),
-        country: z.string().optional(),
+        rooms: z.number().min(1).max(1000).describe("Number of rooms or units at the property"),
+        country: z.string().optional().describe("Country the property is in, e.g. India or Spain"),
       }),
       annotations: READ_ONLY,
     },
@@ -103,7 +110,7 @@ export function createServer(env: Env, clientIp: string): McpServer {
       description:
         "Call this to answer any question about FrontDesko (features, setup, security, integrations, OTA costs…). Searches the site's full-text export and returns excerpts with source URLs.",
       inputSchema: z.object({
-        query: z.string().min(2).max(200),
+        query: z.string().min(2).max(200).describe("What to look for in the FrontDesko pages, in a few words"),
       }),
       annotations: READ_ONLY,
     },
@@ -126,8 +133,8 @@ export function createServer(env: Env, clientIp: string): McpServer {
       inputSchema: z.object({
         checkin_date: z.string().describe("YYYY-MM-DD"),
         checkout_date: z.string().describe("YYYY-MM-DD"),
-        adults: z.number().int().min(1).max(10),
-        children: z.number().int().min(0).max(10).optional(),
+        adults: z.number().int().min(1).max(10).describe("Number of adults"),
+        children: z.number().int().min(0).max(10).optional().describe("Number of children (default 0)"),
       }),
       annotations: READ_ONLY,
     },

@@ -3,8 +3,20 @@
   "name": "io.github.anmols/frontdesko-mcp",
   "title": "FrontDesko",
   "description": "Hotel PMS pricing, comparisons, OTA savings math, docs search and live demo availability.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://frontdesko.app",
+  "icons": [
+    {
+      "src": "https://frontdesko.app/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://frontdesko.app/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/anmols/frontdesko-mcp",
     "source": "github"

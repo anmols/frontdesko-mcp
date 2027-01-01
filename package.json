@@ -1,6 +1,6 @@
 {
   "name": "frontdesko-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Public MCP server for FrontDesko — hotel PMS pricing, comparisons, OTA-commission math, docs search, and live demo availability.",
   "type": "module",
